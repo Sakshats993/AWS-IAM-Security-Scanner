@@ -1,0 +1,45 @@
+audit_settings:
+  max_key_age_days: 90
+  max_unused_days: 30
+  max_session_duration_hours: 12
+  require_mfa: true
+  
+checks:
+  - name: "Root Account MFA"
+    severity: "CRITICAL"
+    enabled: true
+  
+  - name: "Overly Permissive Policies"
+    severity: "HIGH"
+    enabled: true
+  
+  - name: "Unused Credentials"
+    severity: "MEDIUM"
+    enabled: true
+  
+  - name: "Access Key Rotation"
+    severity: "HIGH"
+    enabled: true
+  
+  - name: "Missing MFA on Privileged Users"
+    severity: "HIGH"
+    enabled: true
+  
+  - name: "Inline Policies"
+    severity: "MEDIUM"
+    enabled: true
+
+dangerous_permissions:
+  - "iam:*"
+  - "*:*"
+  - "iam:CreatePolicyVersion"
+  - "iam:SetDefaultPolicyVersion"
+  - "iam:PassRole"
+  - "sts:AssumeRole"
+
+excluded_accounts:
+  - "000000000000"  # Add account IDs to exclude
+
+notification:
+  email: "security-team@example.com"
+  slack_webhook: ""
